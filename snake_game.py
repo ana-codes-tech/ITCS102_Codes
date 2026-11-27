@@ -26,7 +26,8 @@ SNAKE_COLOR = (90, 200, 120)
 HEAD_COLOR = (50, 150, 80)
 FOOD_COLOR = (235, 80, 80)
 TEXT_COLOR = (240, 240, 240)
-
+ROCK_COLOR = (130,130,140)
+ROCKS =[(6,5), (7,5), (8,6), (15,12),(16,12),(17,12)]
 # ============================================================
 #  PART 2: SETUP
 # ============================================================
@@ -51,8 +52,8 @@ def new_game():
         snake.append((start_x - i, start_y))     # head is snake[0]
     direction = (1, 0)                           # moving right
     food = place_food(snake)
-        if new_head == food:
-            SPEED = SPEED + 1
+    if new_head == food:
+        SPEED = SPEED + 1
     return snake, direction, food, 0, 0
 
 
@@ -97,6 +98,7 @@ def draw_game(snake, food, score):
 snake, direction, food, score, grow = new_game()
 game_over = False
 running = True
+high_score = 0
 
 while running:
     # ---- 1. EVENTS: read the keyboard ----
@@ -147,6 +149,9 @@ while running:
 
     # ---- 3. DRAW: paint the new frame ----
     draw_game(snake, food, score)
+    if score > high_score:
+        high_score = score
+    draw_text("Best: " + str(high_score), 40)
     if game_over:
         draw_text("GAME OVER", HEIGHT // 2 - 40)
         draw_text("Score: " + str(score) + "   R = play again   Q = quit", HEIGHT // 2)

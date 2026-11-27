@@ -51,6 +51,8 @@ def new_game():
         snake.append((start_x - i, start_y))     # head is snake[0]
     direction = (1, 0)                           # moving right
     food = place_food(snake)
+        if new_head == food:
+            SPEED = SPEED + 1
     return snake, direction, food, 0, 0
 
 
